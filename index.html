@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>現場メモ</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="現場メモ"><meta name="theme-color" content="#1b1f23">
 <style>
-:root{--fz:.9;--lh:1.45;--bg:#e9eaea;--card:#fff;--tx:#1b1f23;--sub:#5f6770;--ac:#f2b705;--act:#1b1f23;--ln:#d3d6d8;--red:#c92a2a;--grn:#2b8a3e;--blu:#1c6fb8;
+:root{--fz:.9;--lh:1.45;--rp:6px;--cs:22px;--pl:1;--bg:#e9eaea;--card:#fff;--tx:#1b1f23;--sub:#5f6770;--ac:#f2b705;--act:#1b1f23;--ln:#d3d6d8;--red:#c92a2a;--grn:#2b8a3e;--blu:#1c6fb8;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15181b;--card:#22262a;--tx:#eef0f1;--sub:#9aa3ab;--ln:#343a40;--act:#15181b;--red:#ff6b6b;--grn:#69db7c;--blu:#74b9ff}}
 :root[data-theme=dark]{--bg:#15181b;--card:#22262a;--tx:#eef0f1;--sub:#9aa3ab;--ln:#343a40;--act:#15181b;--red:#ff6b6b;--grn:#69db7c;--blu:#74b9ff}
@@ -38,7 +38,7 @@ nav button.on{opacity:1;border-top-color:var(--ac)}
 .chips button.on{background:var(--ac);color:#1b1f23;border-color:var(--ac)}
 .empty{text-align:center;color:var(--sub);padding:40px 10px}
 .sr{border-radius:24px;padding:0 20px;margin:0 0 12px}.lst{background:var(--card);border:1px solid var(--ln);border-radius:12px;overflow:hidden}.li{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--ln);cursor:pointer}.li:last-child{border-bottom:0}.li b{font-size:calc(18px*var(--fz))}.li .badge{font-size:calc(13px*var(--fz));padding:1px 10px}.chev{color:var(--sub);font-size:calc(26px*var(--fz))}.fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:0;background:var(--ac);color:#1b1f23;font-size:34px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:4;padding:0}.done{opacity:.55}.tl{display:flex;align-items:baseline;gap:10px}.tl b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mt{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub);font-size:calc(13px*var(--fz))}.mt.y{color:#9a6a00}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mt.y{color:var(--ac)}}.mi{align-items:flex-start}.mi .ck{margin-top:1px}.done b{text-decoration:line-through}.two.sm .btn{min-height:46px;font-size:calc(16px*var(--fz));margin:12px 0 0}.btn small{font-weight:400;font-size:calc(12px*var(--fz))}.card.n{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border-left-color:var(--sub)}.card.n.t{border-left-color:var(--ac)}.bd{flex:1;min-width:0}.pv{white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--sub);font-size:calc(15px*var(--fz));margin-top:2px}.ck{flex:none;width:36px;height:36px;border-radius:50%;border:3px solid var(--sub);background:var(--card);color:#1b1f23;font-size:calc(20px*var(--fz));font-weight:700;padding:0}.ck.on{background:var(--ac);border-color:var(--ac)}
-</style></head>
+.li{padding:6px 12px;line-height:1.3}.li b{font-size:calc(16px*var(--fz))}.ck{width:22px;height:22px;border-width:2px;font-size:14px;line-height:1}.pv{-webkit-line-clamp:1;font-size:calc(14px*var(--fz))}.two select{min-height:38px;margin-bottom:8px;padding:6px 8px}.li{padding:var(--rp) 12px}.ck{width:var(--cs);height:var(--cs);font-size:calc(var(--cs)*.62)}.pv{-webkit-line-clamp:var(--pl)}html[data-pv="0"] .pv{display:none}</style></head>
 <body>
 <header><button id="back" hidden>‹ 戻る</button><h1 id="ttl">現場一覧</h1></header>
 <main id="main"></main>
@@ -60,9 +60,9 @@ const all=st=>tx(st,'readonly',s=>s.getAll());
 const openCnt=id=>memos.filter(m=>m.siteId===id&&m.kind==='task'&&m.status!==3).length;
 const siteName=id=>(sites.find(s=>s.id===id)||{}).name||'(削除済み)';
 
-const PREF={fz:.9,lh:1.45};
+const PREF={fz:.9,lh:1.45,rp:6,cs:22,pv:1};
 try{Object.assign(PREF,JSON.parse(localStorage.getItem('genba-pref')||'{}'))}catch(e){}
-function applyPref(){const r=document.documentElement.style;r.setProperty('--fz',PREF.fz);r.setProperty('--lh',PREF.lh)}
+function applyPref(){const r=document.documentElement.style;r.setProperty('--fz',PREF.fz);r.setProperty('--lh',PREF.lh);r.setProperty('--rp',PREF.rp+'px');r.setProperty('--cs',PREF.cs+'px');r.setProperty('--pl',PREF.pv||1);document.documentElement.dataset.pv=PREF.pv}
 function setPref(k,v){PREF[k]=v;applyPref();try{localStorage.setItem('genba-pref',JSON.stringify(PREF))}catch(e){}}
 applyPref();
 const chipRow=(id,k,arr)=>`<div class="chips" id="${id}">${arr.map(([t,v])=>`<button data-x="${v}" class="${PREF[k]==v?'on':''}">${t}</button>`).join('')}</div>`;
@@ -111,7 +111,7 @@ function vOpen(){
   if(flt.site!=='all')l=l.filter(m=>m.siteId===flt.site);
   if(flt.person&&flt.person!=='all')l=l.filter(m=>m.person===flt.person);
   l.sort((a,b)=>(b.created||'').localeCompare(a.created||''));
-  $('#main').innerHTML=`<select id="fs"><option value="all">全現場</option>${sites.map(s=>`<option value="${s.id}" ${flt.site===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select><select id="fpn"><option value="all">全員</option>${nameList(flt.site==='all'?null:flt.site).map(n=>`<option ${flt.person===n?'selected':''}>${esc(n)}</option>`).join('')}</select>`+(l.length?`<div class="lst">${l.map(m=>memoCard(m,true)).join('')}</div>`:'<div class="empty">未完了のタスクはありません。</div>');
+  $('#main').innerHTML=`<div class="two"><select id="fs"><option value="all">全現場</option>${sites.map(s=>`<option value="${s.id}" ${flt.site===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select><select id="fpn"><option value="all">全員</option>${nameList(flt.site==='all'?null:flt.site).map(n=>`<option ${flt.person===n?'selected':''}>${esc(n)}</option>`).join('')}</select></div>`+(l.length?`<div class="lst">${l.map(m=>memoCard(m,true)).join('')}</div>`:'<div class="empty">未完了のタスクはありません。</div>');
   $('#fs').onchange=e=>{flt.site=e.target.value;flt.person='all';vOpen()};
   $('#fpn').onchange=e=>{flt.person=e.target.value;vOpen()};
   bindMemo();
@@ -158,7 +158,7 @@ function editMemo(id,sid){
 }
 function vBk(){
   $('#ttl').textContent='設定';
-  $('#main').innerHTML=`<div class="card"><b>表示</b><div class="sub">文字の大きさ</div>${chipRow('cf','fz',[['小',.8],['ふつう',.9],['大',1.05],['特大',1.25]])}<div class="sub">行の間隔</div>${chipRow('cl','lh',[['せまい',1.25],['ふつう',1.45],['ひろい',1.75]])}</div>
+  $('#main').innerHTML=`<div class="card"><b>表示</b><div class="sub">文字の大きさ</div>${chipRow('cf','fz',[['小',.8],['ふつう',.9],['大',1.05],['特大',1.25]])}<div class="sub">行の間隔</div>${chipRow('cl','lh',[['せまい',1.25],['ふつう',1.45],['ひろい',1.75]])}<div class="sub">行の高さ</div>${chipRow('cr','rp',[['せまい',3],['ふつう',6],['ひろい',10]])}<div class="sub">タスクの丸</div>${chipRow('cc','cs',[['小',16],['中',22],['大',30]])}<div class="sub">内容の表示</div>${chipRow('cp','pv',[['なし',0],['1行',1],['2行',2]])}</div>
   <div class="card"><b>データの書き出し</b><div class="sub">現場 ${sites.length}件・メモ ${memos.length}件。端末変更やSafariのデータ削除に備えて、定期的に保存してください。</div></div>
   <button class="btn" id="ex">書き出す(JSON)</button>
   <textarea id="out" hidden readonly></textarea>
@@ -166,9 +166,10 @@ function vBk(){
   <input type="file" id="fl" accept=".json,application/json">
   <textarea id="paste" placeholder="ファイルが選べない場合は、ここにバックアップの文字を貼り付け"></textarea>
   <button class="btn g" id="rs">復元する</button>
-  <div class="sub" style="text-align:center;margin-top:24px">バージョン 12</div>`;
+  <div class="sub" style="text-align:center;margin-top:24px">バージョン 14</div>`;
   document.querySelectorAll('#cf button').forEach(b=>b.onclick=()=>{setPref('fz',+b.dataset.x);vBk()});
   document.querySelectorAll('#cl button').forEach(b=>b.onclick=()=>{setPref('lh',+b.dataset.x);vBk()});
+  [['cr','rp'],['cc','cs'],['cp','pv']].forEach(([i,k])=>document.querySelectorAll('#'+i+' button').forEach(b=>b.onclick=()=>{setPref(k,+b.dataset.x);vBk()}));
   $('#ex').onclick=async()=>{
     const txt=JSON.stringify({app:'genba-memo',v:1,at:new Date().toISOString(),sites,memos},null,1);
     const name=`現場メモ_${today()}.json`;
