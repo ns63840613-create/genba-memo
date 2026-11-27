@@ -37,7 +37,7 @@ nav button.on{opacity:1;border-top-color:var(--ac)}
 .chips button{flex:none;min-height:42px;padding:0 16px;border-radius:21px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font-weight:700;font-size:15px;font-family:inherit}
 .chips button.on{background:var(--ac);color:#1b1f23;border-color:var(--ac)}
 .empty{text-align:center;color:var(--sub);padding:40px 10px}
-.done{opacity:.55}
+.done{opacity:.55}h3{margin:20px 2px 8px;font-size:17px}
 </style></head>
 <body>
 <header><button id="back" hidden>‹ 戻る</button><h1 id="ttl">現場一覧</h1></header>
@@ -85,20 +85,52 @@ function vSite(){
   const l=memos.filter(m=>m.siteId===s.id).sort((a,b)=>(a.status===3)-(b.status===3)||(a.due||'9').localeCompare(b.due||'9'));
   $('#main').innerHTML=`<div class="card"><div class="sub">${esc(s.address)||'住所未入力'}</div><div>${esc(s.note)}</div></div>
   <button class="btn g" id="eS">現場情報を編集</button>
-  <button class="btn" id="aM">＋ 確認事項・メモを追加</button>`+(l.length?l.map(m=>memoCard(m)).join(''):'<div class="empty">メモがまだありません。</div>');
-  $('#eS').onclick=()=>editSite(s.id);
+  ${secHtml(s)}<h3>確認事項・メモ</h3><button class="btn" id="aM">＋ 確認事項・メモを追加</button>`+(l.length?l.map(m=>memoCard(m)).join(''):'<div class="empty">メモがまだありません。</div>');
+  $('#eS').onclick=()=>editSite(s.id);bindSec(s);
   $('#aM').onclick=async()=>{const m={id:uid(),siteId:s.id,title:'',detail:'',qty:'',unit:'',place:'',person:'',due:'',status:0,created:today()};memos.push(m);await put('m',m);editMemo(m.id,true)};
   bindMemo();
 }
 function memoCard(m,showSite){
   return `<div class="card ${m.status===3?'done':''}"><div data-e="${m.id}"><div class="row"><b>${esc(m.title||'(項目名未入力)')}</b><span class="st s${m.status}">${ST[m.status]}</span></div>
   ${showSite?`<div class="sub">${esc(siteName(m.siteId))}</div>`:''}
-  <div class="sub">${[m.place,m.qty?m.qty+(m.unit||''):'',m.person,m.due?'期限 '+m.due:''].filter(Boolean).map(esc).join('　')}</div></div>
+  ${m.action?`<div class="sub">対応:${esc(m.action)}</div>`:''}<div class="sub">${[m.place,m.qty?m.qty+(m.unit||''):'',m.person,m.due?'期限 '+m.due:''].filter(Boolean).map(esc).join('　')}</div></div>
   <button class="btn g" style="min-height:44px;margin:8px 0 0" data-c="${m.id}">${m.status===3?'未対応に戻す':'完了にする'}</button></div>`;
 }
 function bindMemo(){
   document.querySelectorAll('[data-e]').forEach(e=>e.onclick=()=>editMemo(e.dataset.e));
   document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const m=memos.find(x=>x.id===b.dataset.c);m.status=m.status===3?0:3;await put('m',m);render()});
+}
+function secHtml(s){
+ const P=s.people||[],L=(s.logs||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ return `<h3>担当者・関係者</h3>`+P.map(p=>`<div class="card" data-p="${p.id}"><b>${esc(p.name||'(名前未入力)')}</b><div class="sub">${esc(p.role)}${p.tel?'　'+esc(p.tel):''}</div></div>`).join('')+`<button class="btn g" id="aP">＋ 担当者を追加</button><h3>連絡・打合せ記録</h3>`+L.map(l=>`<div class="card" data-l="${l.id}"><div class="row"><b>${esc(l.subject||'(件名未入力)')}</b><span class="sub">${esc(l.date)}</span></div><div class="sub">${esc(l.who)}</div>${l.waiting?`<div class="sub">確認待ち:${esc(l.waiting)}</div>`:''}</div>`).join('')+`<button class="btn g" id="aL">＋ 連絡・打合せを記録</button>`;
+}
+function bindSec(s){
+ document.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>editPerson(s.id,e.dataset.p));
+ document.querySelectorAll('[data-l]').forEach(e=>e.onclick=()=>editLog(s.id,e.dataset.l));
+ $('#aP').onclick=async()=>{const p={id:uid(),name:'',role:'',tel:'',note:''};(s.people=s.people||[]).push(p);await put('s',s);editPerson(s.id,p.id,true)};
+ $('#aL').onclick=async()=>{const l={id:uid(),date:today(),who:'',subject:'',content:'',decided:'',waiting:'',next:''};(s.logs=s.logs||[]).push(l);await put('s',s);editLog(s.id,l.id,true)};
+}
+function editPerson(sid,pid,isNew){
+ const s=sites.find(x=>x.id===sid),p=s.people.find(x=>x.id===pid);
+ sheet(isNew?'担当者を追加':'担当者を編集',`<label>名前</label><input data-k="name" value="${esc(p.name)}">
+ <label>会社・役割</label><input data-k="role" value="${esc(p.role)}" placeholder="例:元請 現場監督">
+ <label>電話</label><input data-k="tel" type="tel" value="${esc(p.tel)}">
+ <label>メモ</label><textarea data-k="note">${esc(p.note)}</textarea>
+ <div class="sub">入力は自動で保存されます。</div><button class="btn d" id="dP">この担当者を削除</button>`,async()=>{if(!p.name&&!p.role&&!p.tel&&!p.note){s.people=s.people.filter(x=>x!==p);await put('s',s)}});
+ bindAuto(p,'s',s);
+ $('#dP').onclick=async()=>{if(!confirm('この担当者を削除します。よろしいですか?'))return;s.people=s.people.filter(x=>x!==p);await put('s',s);$('#sheet').classList.remove('open');render()};
+}
+function editLog(sid,lid,isNew){
+ const s=sites.find(x=>x.id===sid),l=s.logs.find(x=>x.id===lid);
+ sheet(isNew?'連絡・打合せを記録':'連絡・打合せを編集',`<div class="two"><div><label>日付</label><input data-k="date" type="date" value="${esc(l.date)}"></div><div><label>相手先</label><input data-k="who" value="${esc(l.who)}"></div></div>
+ <label>件名</label><input data-k="subject" value="${esc(l.subject)}">
+ <label>打合せ内容</label><textarea data-k="content">${esc(l.content)}</textarea>
+ <label>決定事項</label><textarea data-k="decided">${esc(l.decided)}</textarea>
+ <label>確認待ち事項</label><textarea data-k="waiting">${esc(l.waiting)}</textarea>
+ <label>次の対応</label><textarea data-k="next">${esc(l.next)}</textarea>
+ <div class="sub">入力は自動で保存されます。</div><button class="btn d" id="dL">この記録を削除</button>`,async()=>{if(!l.subject&&!l.content&&!l.who){s.logs=s.logs.filter(x=>x!==l);await put('s',s)}});
+ bindAuto(l,'s',s);
+ $('#dL').onclick=async()=>{if(!confirm('この記録を削除します。よろしいですか?'))return;s.logs=s.logs.filter(x=>x!==l);await put('s',s);$('#sheet').classList.remove('open');render()};
 }
 function vOpen(){
   $('#ttl').textContent='全現場の未完了';
@@ -116,9 +148,9 @@ function sheet(title,body,onClose){
   const sh=$('#sheet');sh.innerHTML=`<header><h1>${title}</h1><button id="x">閉じる</button></header><main>${body}</main>`;sh.classList.add('open');
   $('#x').onclick=()=>{sh.classList.remove('open');onClose&&onClose();render()};
 }
-function bindAuto(obj,store){
+function bindAuto(obj,store,root){
   document.querySelectorAll('#sheet [data-k]').forEach(el=>{
-    const f=()=>{obj[el.dataset.k]=el.tagName==='SELECT'?+el.value:el.value;put(store,obj)};
+    const f=()=>{obj[el.dataset.k]=el.tagName==='SELECT'?+el.value:el.value;put(store,root||obj)};
     el.addEventListener('input',f);el.addEventListener('change',f);
   });
 }
@@ -143,6 +175,7 @@ function editMemo(id,isNew){
   const m=memos.find(x=>x.id===id);
   sheet(isNew?'メモを追加':'メモを編集',`<label>項目名</label><input data-k="title" value="${esc(m.title)}">
   <label>詳細</label><textarea data-k="detail">${esc(m.detail)}</textarea>
+  <label>対応内容</label><textarea data-k="action">${esc(m.action)}</textarea>
   <div class="two"><div><label>数量</label><input data-k="qty" inputmode="decimal" value="${esc(m.qty)}"></div><div><label>単位</label><input data-k="unit" value="${esc(m.unit)}" placeholder="本・t・m"></div></div>
   <label>階数・部位・場所</label><input data-k="place" value="${esc(m.place)}" placeholder="例:2階 柱C3">
   <div class="two"><div><label>担当者</label><input data-k="person" value="${esc(m.person)}"></div><div><label>期限</label><input data-k="due" type="date" value="${esc(m.due)}"></div></div>
