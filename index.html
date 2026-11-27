@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>現場メモ</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="現場メモ"><meta name="theme-color" content="#1b1f23">
 <style>
-:root{--fz:1;--lh:1.5;--bg:#e9eaea;--card:#fff;--tx:#1b1f23;--sub:#5f6770;--ac:#f2b705;--act:#1b1f23;--ln:#d3d6d8;--red:#c92a2a;--grn:#2b8a3e;--blu:#1c6fb8;
+:root{--fz:.9;--lh:1.45;--bg:#e9eaea;--card:#fff;--tx:#1b1f23;--sub:#5f6770;--ac:#f2b705;--act:#1b1f23;--ln:#d3d6d8;--red:#c92a2a;--grn:#2b8a3e;--blu:#1c6fb8;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15181b;--card:#22262a;--tx:#eef0f1;--sub:#9aa3ab;--ln:#343a40;--act:#15181b;--red:#ff6b6b;--grn:#69db7c;--blu:#74b9ff}}
 :root[data-theme=dark]{--bg:#15181b;--card:#22262a;--tx:#eef0f1;--sub:#9aa3ab;--ln:#343a40;--act:#15181b;--red:#ff6b6b;--grn:#69db7c;--blu:#74b9ff}
@@ -14,17 +14,17 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 header h1{font-size:calc(19px*var(--fz));margin:0;flex:1}
 header button{background:none;border:0;color:inherit;font-size:calc(16px*var(--fz));padding:6px 4px}
 main{padding:14px;max-width:640px;margin:0 auto}
-.card{background:var(--card);border:1px solid var(--ln);border-left:6px solid var(--ac);border-radius:6px;padding:14px;margin-bottom:10px;display:block;width:100%;text-align:left;color:inherit;font:inherit}
+.card{background:var(--card);border:1px solid var(--ln);border-left:6px solid var(--ac);border-radius:6px;padding:10px 12px;margin-bottom:8px;display:block;width:100%;text-align:left;color:inherit;font:inherit}
 .card b{font-size:calc(18px*var(--fz))}.sub{color:var(--sub);font-size:calc(14px*var(--fz))}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .badge{background:var(--ac);color:#1b1f23;font-weight:700;border-radius:20px;padding:2px 12px;font-size:calc(15px*var(--fz));white-space:nowrap}
 .badge.z{background:var(--ln);color:var(--sub)}
 .st{font-size:calc(13px*var(--fz));font-weight:700;border-radius:4px;padding:1px 8px;border:2px solid currentColor;white-space:nowrap}
 .s0{color:var(--red)}.s1{color:var(--blu)}.s2{color:#b78103}.s3{color:var(--grn)}
-.btn{display:block;width:100%;min-height:52px;border:0;border-radius:6px;background:var(--ac);color:#1b1f23;font-weight:700;font-size:calc(17px*var(--fz));font-family:inherit;margin:10px 0}
+.btn{display:block;width:100%;min-height:44px;border:0;border-radius:6px;background:var(--ac);color:#1b1f23;font-weight:700;font-size:calc(17px*var(--fz));font-family:inherit;margin:10px 0}
 .btn.g{background:var(--card);color:var(--tx);border:2px solid var(--ln)}
 .btn.d{background:none;color:var(--red);border:2px solid var(--red)}
-input,select,textarea{width:100%;min-height:48px;font-size:calc(17px*var(--fz));font-family:inherit;padding:10px;border:2px solid var(--ln);border-radius:6px;background:var(--card);color:var(--tx);margin:4px 0 12px}
+input,select,textarea{width:100%;min-height:42px;font-size:max(16px,calc(17px*var(--fz)));font-family:inherit;padding:10px;border:2px solid var(--ln);border-radius:6px;background:var(--card);color:var(--tx);margin:4px 0 12px}
 textarea{min-height:90px}
 label{font-size:calc(14px*var(--fz));font-weight:700;color:var(--sub)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -37,7 +37,7 @@ nav button.on{opacity:1;border-top-color:var(--ac)}
 .chips button{flex:none;min-height:42px;padding:0 16px;border-radius:21px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font-weight:700;font-size:calc(15px*var(--fz));font-family:inherit}
 .chips button.on{background:var(--ac);color:#1b1f23;border-color:var(--ac)}
 .empty{text-align:center;color:var(--sub);padding:40px 10px}
-.sr{border-radius:24px;padding:0 20px;margin:0 0 12px}.lst{background:var(--card);border:1px solid var(--ln);border-radius:12px;overflow:hidden}.li{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--ln);cursor:pointer}.li:last-child{border-bottom:0}.li b{font-size:calc(18px*var(--fz))}.li .badge{font-size:calc(13px*var(--fz));padding:1px 10px}.chev{color:var(--sub);font-size:calc(26px*var(--fz))}.fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:0;background:var(--ac);color:#1b1f23;font-size:34px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:4;padding:0}.done{opacity:.55}.done b{text-decoration:line-through}.two.sm .btn{min-height:46px;font-size:calc(16px*var(--fz));margin:12px 0 0}.btn small{font-weight:400;font-size:calc(12px*var(--fz))}.card.n{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border-left-color:var(--sub)}.card.n.t{border-left-color:var(--ac)}.bd{flex:1;min-width:0}.pv{white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--sub);font-size:calc(15px*var(--fz));margin-top:2px}.ck{flex:none;width:36px;height:36px;border-radius:50%;border:3px solid var(--sub);background:var(--card);color:#1b1f23;font-size:calc(20px*var(--fz));font-weight:700;padding:0}.ck.on{background:var(--ac);border-color:var(--ac)}
+.sr{border-radius:24px;padding:0 20px;margin:0 0 12px}.lst{background:var(--card);border:1px solid var(--ln);border-radius:12px;overflow:hidden}.li{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--ln);cursor:pointer}.li:last-child{border-bottom:0}.li b{font-size:calc(18px*var(--fz))}.li .badge{font-size:calc(13px*var(--fz));padding:1px 10px}.chev{color:var(--sub);font-size:calc(26px*var(--fz))}.fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:0;background:var(--ac);color:#1b1f23;font-size:34px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:4;padding:0}.done{opacity:.55}.mi{align-items:flex-start}.mi .ck{margin-top:1px}.done b{text-decoration:line-through}.two.sm .btn{min-height:46px;font-size:calc(16px*var(--fz));margin:12px 0 0}.btn small{font-weight:400;font-size:calc(12px*var(--fz))}.card.n{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border-left-color:var(--sub)}.card.n.t{border-left-color:var(--ac)}.bd{flex:1;min-width:0}.pv{white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--sub);font-size:calc(15px*var(--fz));margin-top:2px}.ck{flex:none;width:36px;height:36px;border-radius:50%;border:3px solid var(--sub);background:var(--card);color:#1b1f23;font-size:calc(20px*var(--fz));font-weight:700;padding:0}.ck.on{background:var(--ac);border-color:var(--ac)}
 </style></head>
 <body>
 <header><button id="back" hidden>‹ 戻る</button><h1 id="ttl">現場一覧</h1></header>
@@ -60,7 +60,7 @@ const all=st=>tx(st,'readonly',s=>s.getAll());
 const openCnt=id=>memos.filter(m=>m.siteId===id&&m.kind==='task'&&m.status!==3).length;
 const siteName=id=>(sites.find(s=>s.id===id)||{}).name||'(削除済み)';
 
-const PREF={fz:1,lh:1.5};
+const PREF={fz:.9,lh:1.45};
 try{Object.assign(PREF,JSON.parse(localStorage.getItem('genba-pref')||'{}'))}catch(e){}
 function applyPref(){const r=document.documentElement.style;r.setProperty('--fz',PREF.fz);r.setProperty('--lh',PREF.lh)}
 function setPref(k,v){PREF[k]=v;applyPref();try{localStorage.setItem('genba-pref',JSON.stringify(PREF))}catch(e){}}
@@ -80,7 +80,7 @@ function vHome(){
   $('#ttl').textContent='現場';
   const last=s=>[s.updated||s.created||'',...memos.filter(m=>m.siteId===s.id).map(m=>m.updated||m.created||'')].map(x=>x.replace(/-/g,'/')).sort().pop();
   const l=sites.filter(s=>(s.name+(s.note||'')).includes(q)).map(s=>({s,t:last(s)})).sort((a,b)=>b.t.localeCompare(a.t));
-  $('#main').innerHTML=`<input id="q" class="sr" type="search" placeholder="現場名で検索" value="${esc(q)}">`+(l.length?`<div class="lst">${l.map(({s,t})=>{const n=openCnt(s.id),c=memos.filter(m=>m.siteId===s.id).length;return `<div class="li" data-id="${s.id}"><div class="bd"><b>${esc(s.name||'(名称未入力)')}</b><div class="sub">${c}件${t?'・'+esc(t.slice(5,16)):''}</div></div>${n?`<span class="badge">タスク ${n}</span>`:''}<span class="chev">›</span></div>`}).join('')}</div>`:'<div class="empty">現場がまだありません。<br>右下の＋から登録してください。</div>')+`<button class="fab" id="addS" aria-label="現場を登録">＋</button>`;
+  $('#main').innerHTML=`<input id="q" class="sr" type="search" placeholder="現場名で検索" value="${esc(q)}">`+(l.length?`<div class="lst">${l.map(({s,t})=>{const n=openCnt(s.id),c=memos.filter(m=>m.siteId===s.id).length;return `<div class="li" data-id="${s.id}"><div class="bd"><b>${esc(s.name||'(名称未入力)')}</b><div class="sub">${c}件</div></div>${n?`<span class="badge">タスク ${n}</span>`:''}<span class="chev">›</span></div>`}).join('')}</div>`:'<div class="empty">現場がまだありません。<br>右下の＋から登録してください。</div>')+`<button class="fab" id="addS" aria-label="現場を登録">＋</button>`;
   $('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;vHome();const i=$('#q');i.focus();i.setSelectionRange(p,p)};
   $('#addS').onclick=()=>editSite(null);
   document.querySelectorAll('.li').forEach(c=>c.onclick=()=>go('site',c.dataset.id));
@@ -91,16 +91,15 @@ function vSite(){
   $('#ttl').textContent=s.name||'現場';
   const l=memos.filter(m=>m.siteId===s.id).sort((a,b)=>(isDone(a)-isDone(b))||(b.created||'').localeCompare(a.created||''));
   $('#main').innerHTML=`<div class="card"><div>${esc(s.note)||'<span class="sub">メモなし</span>'}</div></div>
-  <div class="two"><button class="btn g" id="eS">現場を編集</button><button class="btn" id="aM">＋ 追加</button></div>`+(l.length?l.map(m=>memoCard(m)).join(''):'<div class="empty">まだありません。</div>');
+  <div class="two"><button class="btn g" id="eS">現場を編集</button><button class="btn" id="aM">＋ 追加</button></div>`+(l.length?`<div class="lst">${l.map(m=>memoCard(m)).join('')}</div>`:'<div class="empty">まだありません。</div>');
   $('#eS').onclick=()=>editSite(s.id);
   $('#aM').onclick=()=>editMemo(null,s.id);
   bindMemo();
 }
 function memoCard(m,showSite){
   const t=m.kind==='task',d=isDone(m);
-  return `<div class="card n ${t?'t':''} ${d?'done':''}" data-e="${m.id}">${t?`<button class="ck ${d?'on':''}" data-c="${m.id}" aria-label="完了">${d?'✓':''}</button>`:''}
-  <div class="bd"><div class="row"><b>${esc(m.title||'(名前未入力)')}</b><span class="sub">${esc(m.updated||m.created)}</span></div>
-  ${showSite?`<div class="sub">${esc(siteName(m.siteId))}</div>`:''}${m.detail?`<div class="pv">${esc(m.detail)}</div>`:''}</div></div>`;
+  const meta=[showSite?siteName(m.siteId):'',m.person,t?'':(m.created||'').slice(5,10)].filter(Boolean).map(esc).join('　');
+  return `<div class="li mi ${d?'done':''}" data-e="${m.id}">${t?`<button class="ck ${d?'on':''}" data-c="${m.id}" aria-label="完了">${d?'✓':''}</button>`:''}<div class="bd"><b>${esc(m.title||'(タイトル未入力)')}</b>${meta?`<div class="sub">${meta}</div>`:''}${m.detail?`<div class="pv">${esc(m.detail)}</div>`:''}</div></div>`;
 }
 function bindMemo(){
   document.querySelectorAll('[data-e]').forEach(e=>e.onclick=()=>editMemo(e.dataset.e));
@@ -110,9 +109,11 @@ function vOpen(){
   $('#ttl').textContent='未完了タスク';
   let l=memos.filter(m=>m.kind==='task'&&m.status!==3);
   if(flt.site!=='all')l=l.filter(m=>m.siteId===flt.site);
+  if(flt.person&&flt.person!=='all')l=l.filter(m=>m.person===flt.person);
   l.sort((a,b)=>(b.created||'').localeCompare(a.created||''));
-  $('#main').innerHTML=`<select id="fs"><option value="all">全現場</option>${sites.map(s=>`<option value="${s.id}" ${flt.site===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`+(l.length?l.map(m=>memoCard(m,true)).join(''):'<div class="empty">未完了のタスクはありません。</div>');
-  $('#fs').onchange=e=>{flt.site=e.target.value;vOpen()};
+  $('#main').innerHTML=`<select id="fs"><option value="all">全現場</option>${sites.map(s=>`<option value="${s.id}" ${flt.site===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select><select id="fpn"><option value="all">全員</option>${nameList(flt.site==='all'?null:flt.site).map(n=>`<option ${flt.person===n?'selected':''}>${esc(n)}</option>`).join('')}</select>`+(l.length?`<div class="lst">${l.map(m=>memoCard(m,true)).join('')}</div>`:'<div class="empty">未完了のタスクはありません。</div>');
+  $('#fs').onchange=e=>{flt.site=e.target.value;flt.person='all';vOpen()};
+  $('#fpn').onchange=e=>{flt.person=e.target.value;vOpen()};
   bindMemo();
 }
 function sheet(title,body,onClose){
@@ -135,26 +136,29 @@ function editSite(id){
     memos=memos.filter(m=>m.siteId!==id);sites=sites.filter(x=>x!==old);await del('s',id);
     $('#sheet').classList.remove('open');go('home')};
 }
+function nameList(sid){const c={};memos.forEach(m=>{if(m.person&&(!sid||m.siteId===sid))c[m.person]=(c[m.person]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a])}
 function editMemo(id,sid){
   const old=id?memos.find(x=>x.id===id):null;
   const m=old?{...old}:{id:uid(),siteId:sid,title:'',detail:'',kind:'memo',status:0,created:now()};
   m.kind=m.kind==='task'?'task':'memo';
-  sheet(old?'編集':'追加',`<label>名前</label><input id="fT" value="${esc(m.title)}">
+  sheet(old?'編集':'追加',`<label>タイトル</label><input id="fT" value="${esc(m.title)}">
+  <label>名前</label><select id="fP"><option value="">(なし)</option>${nameList(m.siteId).map(n=>`<option ${n===m.person?'selected':''}>${esc(n)}</option>`).join('')}<option value="__new">＋ 新しい名前を追加</option></select><input id="fPn" placeholder="新しい名前を入力" style="display:none">
   <label>メモ</label><textarea id="fD" style="min-height:170px">${esc(m.detail)}</textarea>
   <label>種類</label><div class="two"><button class="btn ${m.kind==='memo'?'':'g'}" id="kM">メモ<br><small>残すだけ</small></button><button class="btn ${m.kind==='task'?'':'g'}" id="kT">タスク<br><small>完了させる</small></button></div>
-  <div class="sub">登録 ${esc(m.created)}${m.updated?'　更新 '+esc(m.updated):''}</div>
+  <div class="sub">登録日 ${esc((m.created||'').slice(0,10))}</div>
   <div class="two sm"><button class="btn" id="sv">${old?'更新':'登録'}</button>${old?'<button class="btn d" id="dl">削除</button>':''}</div>`);
   const setK=v=>{m.kind=v;$('#kM').className='btn'+(v==='memo'?'':' g');$('#kT').className='btn'+(v==='task'?'':' g')};
+  $('#fP').onchange=e=>{const n=$('#fPn');n.style.display=e.target.value==='__new'?'block':'none';if(e.target.value==='__new')n.focus()};
   $('#kM').onclick=()=>setK('memo');$('#kT').onclick=()=>setK('task');
-  $('#sv').onclick=async()=>{m.title=$('#fT').value.trim();m.detail=$('#fD').value;
-    if(!m.title&&!m.detail.trim()){alert('名前かメモを入力してください');return}
+  $('#sv').onclick=async()=>{m.title=$('#fT').value.trim();m.detail=$('#fD').value;const pv=$('#fP').value;m.person=pv==='__new'?$('#fPn').value.trim():pv;
+    if(!m.title&&!m.detail.trim()){alert('タイトルかメモを入力してください');return}
     if(old){m.updated=now();Object.assign(old,m)}else memos.push(m);
     await put('m',old||m);$('#sheet').classList.remove('open');render()};
   if(old)$('#dl').onclick=async()=>{if(!confirm('削除します。よろしいですか?'))return;memos=memos.filter(x=>x!==old);await del('m',id);$('#sheet').classList.remove('open');render()};
 }
 function vBk(){
   $('#ttl').textContent='設定';
-  $('#main').innerHTML=`<div class="card"><b>表示</b><div class="sub">文字の大きさ</div>${chipRow('cf','fz',[['小',.95],['ふつう',1],['大',1.15],['特大',1.3]])}<div class="sub">行の間隔</div>${chipRow('cl','lh',[['せまい',1.3],['ふつう',1.5],['ひろい',1.8]])}</div>
+  $('#main').innerHTML=`<div class="card"><b>表示</b><div class="sub">文字の大きさ</div>${chipRow('cf','fz',[['小',.8],['ふつう',.9],['大',1.05],['特大',1.25]])}<div class="sub">行の間隔</div>${chipRow('cl','lh',[['せまい',1.25],['ふつう',1.45],['ひろい',1.75]])}</div>
   <div class="card"><b>データの書き出し</b><div class="sub">現場 ${sites.length}件・メモ ${memos.length}件。端末変更やSafariのデータ削除に備えて、定期的に保存してください。</div></div>
   <button class="btn" id="ex">書き出す(JSON)</button>
   <textarea id="out" hidden readonly></textarea>
@@ -162,7 +166,7 @@ function vBk(){
   <input type="file" id="fl" accept=".json,application/json">
   <textarea id="paste" placeholder="ファイルが選べない場合は、ここにバックアップの文字を貼り付け"></textarea>
   <button class="btn g" id="rs">復元する</button>
-  <div class="sub" style="text-align:center;margin-top:24px">バージョン 6</div>`;
+  <div class="sub" style="text-align:center;margin-top:24px">バージョン 10</div>`;
   document.querySelectorAll('#cf button').forEach(b=>b.onclick=()=>{setPref('fz',+b.dataset.x);vBk()});
   document.querySelectorAll('#cl button').forEach(b=>b.onclick=()=>{setPref('lh',+b.dataset.x);vBk()});
   $('#ex').onclick=async()=>{
