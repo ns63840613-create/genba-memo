@@ -49,6 +49,7 @@ const ST=['未対応','対応中','確認待ち','完了'];
 let sites=[],memos=[],V={n:'home',sid:null},q='',flt={st:'all',site:'all'},DB;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const now=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>new Date().toISOString().slice(0,10);
 function idb(){return new Promise((ok,ng)=>{const r=indexedDB.open('genba',1);r.onupgradeneeded=()=>{r.result.createObjectStore('s',{keyPath:'id'});r.result.createObjectStore('m',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>ng(r.error)})}
@@ -74,7 +75,7 @@ function vHome(){
   const l=sites.filter(s=>(s.name+s.address).includes(q));
   $('#main').innerHTML=`<input id="q" type="search" placeholder="現場名で検索" value="${esc(q)}">
   <button class="btn" id="addS">＋ 現場を登録</button>`+
-  (l.length?l.map(s=>{const n=openCnt(s.id);return `<button class="card" data-id="${s.id}"><div class="row"><b>${esc(s.name||'(名称未入力)')}</b><span class="badge ${n?'':'z'}">未完了 ${n}</span></div><div class="sub">${esc(s.address)}</div></button>`}).join(''):'<div class="empty">現場がまだありません。<br>上のボタンから登録してください。</div>');
+  (l.length?l.map(s=>{const n=openCnt(s.id);return `<button class="card" data-id="${s.id}"><div class="row"><b>${esc(s.name||'(名称未入力)')}</b><span class="badge ${n?'':'z'}">未完了 ${n}</span></div><div class="sub">${esc((s.note||'').slice(0,40))}</div></button>`}).join(''):'<div class="empty">現場がまだありません。<br>上のボタンから登録してください。</div>');
   $('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;vHome();const i=$('#q');i.focus();i.setSelectionRange(p,p)};
   $('#addS').onclick=async()=>{const s={id:uid(),name:'',address:'',note:'',created:today()};sites.push(s);await put('s',s);editSite(s.id,true)};
   document.querySelectorAll('.card').forEach(c=>c.onclick=()=>go('site',c.dataset.id));
@@ -82,19 +83,19 @@ function vHome(){
 function vSite(){
   const s=sites.find(x=>x.id===V.sid);if(!s)return go('home');
   $('#ttl').textContent=s.name||'現場';
-  const l=memos.filter(m=>m.siteId===s.id).sort((a,b)=>(a.status===3)-(b.status===3)||(a.due||'9').localeCompare(b.due||'9'));
-  $('#main').innerHTML=`<div class="card"><div class="sub">${esc(s.address)||'住所未入力'}</div><div>${esc(s.note)}</div></div>
+  const l=memos.filter(m=>m.siteId===s.id).sort((a,b)=>(a.status===3)-(b.status===3)||(b.created||'').localeCompare(a.created||''));
+  $('#main').innerHTML=`<div class="card"><div>${esc(s.note)||'<span class="sub">メモなし</span>'}</div></div>
   <button class="btn g" id="eS">現場情報を編集</button>
-  ${secHtml(s)}<h3>確認事項・メモ</h3><button class="btn" id="aM">＋ 確認事項・メモを追加</button>`+(l.length?l.map(m=>memoCard(m)).join(''):'<div class="empty">メモがまだありません。</div>');
-  $('#eS').onclick=()=>editSite(s.id);bindSec(s);
-  $('#aM').onclick=async()=>{const m={id:uid(),siteId:s.id,title:'',detail:'',qty:'',unit:'',place:'',person:'',due:'',status:0,created:today()};memos.push(m);await put('m',m);editMemo(m.id,true)};
+  <button class="btn" id="aM">＋ メモを追加</button>`+(l.length?l.map(m=>memoCard(m)).join(''):'<div class="empty">メモがまだありません。</div>');
+  $('#eS').onclick=()=>editSite(s.id);
+  $('#aM').onclick=async()=>{const m={id:uid(),siteId:s.id,title:'',detail:'',qty:'',unit:'',place:'',person:'',due:'',status:0,created:now()};memos.push(m);await put('m',m);editMemo(m.id,true)};
   bindMemo();
 }
 function memoCard(m,showSite){
-  return `<div class="card ${m.status===3?'done':''}"><div data-e="${m.id}"><div class="row"><b>${esc(m.title||'(項目名未入力)')}</b><span class="st s${m.status}">${ST[m.status]}</span></div>
+  return `<div class="card ${m.status===3?'done':''}"><div data-e="${m.id}"><div class="row"><b>${esc(m.title||'(名前未入力)')}</b><span class="sub">${esc(m.updated||m.created)}</span></div>
   ${showSite?`<div class="sub">${esc(siteName(m.siteId))}</div>`:''}
-  ${m.action?`<div class="sub">対応:${esc(m.action)}</div>`:''}<div class="sub">${[m.place,m.qty?m.qty+(m.unit||''):'',m.person,m.due?'期限 '+m.due:''].filter(Boolean).map(esc).join('　')}</div></div>
-  <button class="btn g" style="min-height:44px;margin:8px 0 0" data-c="${m.id}">${m.status===3?'未対応に戻す':'完了にする'}</button></div>`;
+  <div class="sub">${esc((m.detail||'').slice(0,60))}</div></div>
+  <button class="btn g" style="min-height:44px;margin:8px 0 0" data-c="${m.id}">${m.status===3?'未完了に戻す':'完了にする'}</button></div>`;
 }
 function bindMemo(){
   document.querySelectorAll('[data-e]').forEach(e=>e.onclick=()=>editMemo(e.dataset.e));
@@ -136,9 +137,8 @@ function vOpen(){
   $('#ttl').textContent='全現場の未完了';
   let l=memos.filter(m=>flt.st==='all'?m.status!==3:m.status===+flt.st);
   if(flt.site!=='all')l=l.filter(m=>m.siteId===flt.site);
-  l.sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
-  $('#main').innerHTML=`<div class="chips">${[['all','すべて'],...[0,1,2].map(i=>[i,ST[i]])].map(([v,t])=>`<button data-f="${v}" class="${flt.st==v?'on':''}">${t}</button>`).join('')}</div>
-  <select id="fs"><option value="all">全現場</option>${sites.map(s=>`<option value="${s.id}" ${flt.site===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`+
+  l.sort((a,b)=>(b.created||'').localeCompare(a.created||''));
+  $('#main').innerHTML=`<select id="fs"><option value="all">全現場</option>${sites.map(s=>`<option value="${s.id}" ${flt.site===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select>`+
   (l.length?l.map(m=>memoCard(m,true)).join(''):'<div class="empty">該当する項目はありません。</div>');
   document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt.st=b.dataset.f;vOpen()});
   $('#fs').onchange=e=>{flt.site=e.target.value;vOpen()};
@@ -150,15 +150,14 @@ function sheet(title,body,onClose){
 }
 function bindAuto(obj,store,root){
   document.querySelectorAll('#sheet [data-k]').forEach(el=>{
-    const f=()=>{obj[el.dataset.k]=el.tagName==='SELECT'?+el.value:el.value;put(store,root||obj)};
+    const f=()=>{obj[el.dataset.k]=el.tagName==='SELECT'?+el.value:el.value;obj.updated=now();put(store,root||obj)};
     el.addEventListener('input',f);el.addEventListener('change',f);
   });
 }
 function editSite(id,isNew){
   const s=sites.find(x=>x.id===id);
   sheet(isNew?'現場を登録':'現場を編集',`<label>現場名</label><input data-k="name" value="${esc(s.name)}">
-  <label>住所</label><input data-k="address" value="${esc(s.address)}">
-  <label>備考</label><textarea data-k="note">${esc(s.note)}</textarea>
+  <label>メモ</label><textarea data-k="note">${esc(s.note)}</textarea>
   <div class="sub">入力は自動で保存されます。</div>
   <button class="btn d" id="dS">この現場を削除</button>`,async()=>{
     if(!s.name&&!s.address&&!s.note&&!memos.some(m=>m.siteId===id)){sites=sites.filter(x=>x!==s);await del('s',id)}});
@@ -173,14 +172,9 @@ function editSite(id,isNew){
 }
 function editMemo(id,isNew){
   const m=memos.find(x=>x.id===id);
-  sheet(isNew?'メモを追加':'メモを編集',`<label>項目名</label><input data-k="title" value="${esc(m.title)}">
-  <label>詳細</label><textarea data-k="detail">${esc(m.detail)}</textarea>
-  <label>対応内容</label><textarea data-k="action">${esc(m.action)}</textarea>
-  <div class="two"><div><label>数量</label><input data-k="qty" inputmode="decimal" value="${esc(m.qty)}"></div><div><label>単位</label><input data-k="unit" value="${esc(m.unit)}" placeholder="本・t・m"></div></div>
-  <label>階数・部位・場所</label><input data-k="place" value="${esc(m.place)}" placeholder="例:2階 柱C3">
-  <div class="two"><div><label>担当者</label><input data-k="person" value="${esc(m.person)}"></div><div><label>期限</label><input data-k="due" type="date" value="${esc(m.due)}"></div></div>
-  <label>状態</label><select data-k="status">${ST.map((t,i)=>`<option value="${i}" ${m.status===i?'selected':''}>${t}</option>`).join('')}</select>
-  <div class="sub">入力は自動で保存されます。登録日 ${esc(m.created)}</div>
+  sheet(isNew?'メモを追加':'メモを編集',`<label>名前</label><input data-k="title" value="${esc(m.title)}">
+  <label>メモ</label><textarea data-k="detail" style="min-height:170px">${esc(m.detail)}</textarea>
+  <div class="sub">入力は自動で保存されます。登録 ${esc(m.created)}${m.updated?'　更新 '+esc(m.updated):''}</div>
   <button class="btn d" id="dM">このメモを削除</button>`,async()=>{
     if(!m.title&&!m.detail){memos=memos.filter(x=>x!==m);await del('m',id)}});
   bindAuto(m,'m');
