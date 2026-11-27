@@ -3,46 +3,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>現場メモ</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="現場メモ"><meta name="theme-color" content="#1b1f23">
 <style>
-:root{--bg:#e9eaea;--card:#fff;--tx:#1b1f23;--sub:#5f6770;--ac:#f2b705;--act:#1b1f23;--ln:#d3d6d8;--red:#c92a2a;--grn:#2b8a3e;--blu:#1c6fb8;
+:root{--fz:1;--lh:1.5;--bg:#e9eaea;--card:#fff;--tx:#1b1f23;--sub:#5f6770;--ac:#f2b705;--act:#1b1f23;--ln:#d3d6d8;--red:#c92a2a;--grn:#2b8a3e;--blu:#1c6fb8;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15181b;--card:#22262a;--tx:#eef0f1;--sub:#9aa3ab;--ln:#343a40;--act:#15181b;--red:#ff6b6b;--grn:#69db7c;--blu:#74b9ff}}
 :root[data-theme=dark]{--bg:#15181b;--card:#22262a;--tx:#eef0f1;--sub:#9aa3ab;--ln:#343a40;--act:#15181b;--red:#ff6b6b;--grn:#69db7c;--blu:#74b9ff}
 *{box-sizing:border-box}
 html{color-scheme:light dark}
-body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 -apple-system,"Hiragino Sans","Yu Gothic",sans-serif;padding-bottom:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;font-size:calc(17px*var(--fz));line-height:var(--lh);padding-bottom:90px;-webkit-text-size-adjust:100%}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--tx);color:var(--bg);padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:5px solid var(--ac)}
-header h1{font-size:19px;margin:0;flex:1}
-header button{background:none;border:0;color:inherit;font-size:16px;padding:6px 4px}
+header h1{font-size:calc(19px*var(--fz));margin:0;flex:1}
+header button{background:none;border:0;color:inherit;font-size:calc(16px*var(--fz));padding:6px 4px}
 main{padding:14px;max-width:640px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--ln);border-left:6px solid var(--ac);border-radius:6px;padding:14px;margin-bottom:10px;display:block;width:100%;text-align:left;color:inherit;font:inherit}
-.card b{font-size:18px}.sub{color:var(--sub);font-size:14px}
+.card b{font-size:calc(18px*var(--fz))}.sub{color:var(--sub);font-size:calc(14px*var(--fz))}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.badge{background:var(--ac);color:#1b1f23;font-weight:700;border-radius:20px;padding:2px 12px;font-size:15px;white-space:nowrap}
+.badge{background:var(--ac);color:#1b1f23;font-weight:700;border-radius:20px;padding:2px 12px;font-size:calc(15px*var(--fz));white-space:nowrap}
 .badge.z{background:var(--ln);color:var(--sub)}
-.st{font-size:13px;font-weight:700;border-radius:4px;padding:1px 8px;border:2px solid currentColor;white-space:nowrap}
+.st{font-size:calc(13px*var(--fz));font-weight:700;border-radius:4px;padding:1px 8px;border:2px solid currentColor;white-space:nowrap}
 .s0{color:var(--red)}.s1{color:var(--blu)}.s2{color:#b78103}.s3{color:var(--grn)}
-.btn{display:block;width:100%;min-height:52px;border:0;border-radius:6px;background:var(--ac);color:#1b1f23;font-weight:700;font-size:17px;font-family:inherit;margin:10px 0}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:6px;background:var(--ac);color:#1b1f23;font-weight:700;font-size:calc(17px*var(--fz));font-family:inherit;margin:10px 0}
 .btn.g{background:var(--card);color:var(--tx);border:2px solid var(--ln)}
 .btn.d{background:none;color:var(--red);border:2px solid var(--red)}
-input,select,textarea{width:100%;min-height:48px;font-size:17px;font-family:inherit;padding:10px;border:2px solid var(--ln);border-radius:6px;background:var(--card);color:var(--tx);margin:4px 0 12px}
+input,select,textarea{width:100%;min-height:48px;font-size:calc(17px*var(--fz));font-family:inherit;padding:10px;border:2px solid var(--ln);border-radius:6px;background:var(--card);color:var(--tx);margin:4px 0 12px}
 textarea{min-height:90px}
-label{font-size:14px;font-weight:700;color:var(--sub)}
+label{font-size:calc(14px*var(--fz));font-weight:700;color:var(--sub)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--tx);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
-nav button{flex:1;min-height:60px;background:none;border:0;color:var(--bg);opacity:.6;font-weight:700;font-size:14px;font-family:inherit;border-top:4px solid transparent}
+nav button{flex:1;min-height:60px;background:none;border:0;color:var(--bg);opacity:.6;font-weight:700;font-size:calc(14px*var(--fz));font-family:inherit;border-top:4px solid transparent}
 nav button.on{opacity:1;border-top-color:var(--ac)}
 #sheet{position:fixed;inset:0;background:var(--bg);z-index:9;overflow:auto;display:none;padding-top:env(safe-area-inset-top,0px)}
 #sheet.open{display:block}
 .chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
-.chips button{flex:none;min-height:42px;padding:0 16px;border-radius:21px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font-weight:700;font-size:15px;font-family:inherit}
+.chips button{flex:none;min-height:42px;padding:0 16px;border-radius:21px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font-weight:700;font-size:calc(15px*var(--fz));font-family:inherit}
 .chips button.on{background:var(--ac);color:#1b1f23;border-color:var(--ac)}
 .empty{text-align:center;color:var(--sub);padding:40px 10px}
-.done{opacity:.55}.done b{text-decoration:line-through}.two.sm .btn{min-height:46px;font-size:16px;margin:12px 0 0}.btn small{font-weight:400;font-size:12px}.card.n{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border-left-color:var(--sub)}.card.n.t{border-left-color:var(--ac)}.bd{flex:1;min-width:0}.pv{white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--sub);font-size:15px;margin-top:2px}.ck{flex:none;width:36px;height:36px;border-radius:50%;border:3px solid var(--sub);background:var(--card);color:#1b1f23;font-size:20px;font-weight:700;padding:0}.ck.on{background:var(--ac);border-color:var(--ac)}
+.sr{border-radius:24px;padding:0 20px;margin:0 0 12px}.lst{background:var(--card);border:1px solid var(--ln);border-radius:12px;overflow:hidden}.li{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--ln);cursor:pointer}.li:last-child{border-bottom:0}.li b{font-size:calc(18px*var(--fz))}.li .badge{font-size:calc(13px*var(--fz));padding:1px 10px}.chev{color:var(--sub);font-size:calc(26px*var(--fz))}.fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:0;background:var(--ac);color:#1b1f23;font-size:34px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:4;padding:0}.done{opacity:.55}.done b{text-decoration:line-through}.two.sm .btn{min-height:46px;font-size:calc(16px*var(--fz));margin:12px 0 0}.btn small{font-weight:400;font-size:calc(12px*var(--fz))}.card.n{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border-left-color:var(--sub)}.card.n.t{border-left-color:var(--ac)}.bd{flex:1;min-width:0}.pv{white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--sub);font-size:calc(15px*var(--fz));margin-top:2px}.ck{flex:none;width:36px;height:36px;border-radius:50%;border:3px solid var(--sub);background:var(--card);color:#1b1f23;font-size:calc(20px*var(--fz));font-weight:700;padding:0}.ck.on{background:var(--ac);border-color:var(--ac)}
 </style></head>
 <body>
 <header><button id="back" hidden>‹ 戻る</button><h1 id="ttl">現場一覧</h1></header>
 <main id="main"></main>
-<nav><button data-v="home">現場</button><button data-v="open">未完了</button><button data-v="bk">バックアップ</button></nav>
+<nav><button data-v="home">現場</button><button data-v="open">未完了</button><button data-v="bk">設定</button></nav>
 <div id="sheet"></div>
 <script>
 const ST=['未対応','対応中','確認待ち','完了'];
@@ -60,6 +60,12 @@ const all=st=>tx(st,'readonly',s=>s.getAll());
 const openCnt=id=>memos.filter(m=>m.siteId===id&&m.kind==='task'&&m.status!==3).length;
 const siteName=id=>(sites.find(s=>s.id===id)||{}).name||'(削除済み)';
 
+const PREF={fz:1,lh:1.5};
+try{Object.assign(PREF,JSON.parse(localStorage.getItem('genba-pref')||'{}'))}catch(e){}
+function applyPref(){const r=document.documentElement.style;r.setProperty('--fz',PREF.fz);r.setProperty('--lh',PREF.lh)}
+function setPref(k,v){PREF[k]=v;applyPref();try{localStorage.setItem('genba-pref',JSON.stringify(PREF))}catch(e){}}
+applyPref();
+const chipRow=(id,k,arr)=>`<div class="chips" id="${id}">${arr.map(([t,v])=>`<button data-x="${v}" class="${PREF[k]==v?'on':''}">${t}</button>`).join('')}</div>`;
 function go(n,sid){V={n,sid:sid??null};render();scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 $('#back').onclick=()=>go('home');
@@ -71,14 +77,13 @@ function render(){
   if(DB===null)$('#main').insertAdjacentHTML('afterbegin','<div class="card" style="border-left-color:var(--red)"><b>保存できない状態です</b><div class="sub">この画面を閉じると入力が消えます。Safariで公開URLを開いて使ってください。</div></div>');
 }
 function vHome(){
-  $('#ttl').textContent='現場一覧';
-  const l=sites.filter(s=>(s.name+s.address).includes(q));
-  $('#main').innerHTML=`<input id="q" type="search" placeholder="現場名で検索" value="${esc(q)}">
-  <button class="btn" id="addS">＋ 現場を登録</button>`+
-  (l.length?l.map(s=>{const n=openCnt(s.id);return `<button class="card" data-id="${s.id}"><div class="row"><b>${esc(s.name||'(名称未入力)')}</b><span class="badge ${n?'':'z'}">未完了 ${n}</span></div><div class="sub">${esc((s.note||'').slice(0,40))}</div></button>`}).join(''):'<div class="empty">現場がまだありません。<br>上のボタンから登録してください。</div>');
+  $('#ttl').textContent='現場';
+  const last=s=>[s.updated||s.created||'',...memos.filter(m=>m.siteId===s.id).map(m=>m.updated||m.created||'')].map(x=>x.replace(/-/g,'/')).sort().pop();
+  const l=sites.filter(s=>(s.name+(s.note||'')).includes(q)).map(s=>({s,t:last(s)})).sort((a,b)=>b.t.localeCompare(a.t));
+  $('#main').innerHTML=`<input id="q" class="sr" type="search" placeholder="現場名で検索" value="${esc(q)}">`+(l.length?`<div class="lst">${l.map(({s,t})=>{const n=openCnt(s.id),c=memos.filter(m=>m.siteId===s.id).length;return `<div class="li" data-id="${s.id}"><div class="bd"><b>${esc(s.name||'(名称未入力)')}</b><div class="sub">${c}件${t?'・'+esc(t.slice(5,16)):''}</div></div>${n?`<span class="badge">タスク ${n}</span>`:''}<span class="chev">›</span></div>`}).join('')}</div>`:'<div class="empty">現場がまだありません。<br>右下の＋から登録してください。</div>')+`<button class="fab" id="addS" aria-label="現場を登録">＋</button>`;
   $('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;vHome();const i=$('#q');i.focus();i.setSelectionRange(p,p)};
   $('#addS').onclick=()=>editSite(null);
-  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>go('site',c.dataset.id));
+  document.querySelectorAll('.li').forEach(c=>c.onclick=()=>go('site',c.dataset.id));
 }
 const isDone=m=>m.kind==='task'&&m.status===3?1:0;
 function vSite(){
@@ -148,14 +153,18 @@ function editMemo(id,sid){
   if(old)$('#dl').onclick=async()=>{if(!confirm('削除します。よろしいですか?'))return;memos=memos.filter(x=>x!==old);await del('m',id);$('#sheet').classList.remove('open');render()};
 }
 function vBk(){
-  $('#ttl').textContent='バックアップ';
-  $('#main').innerHTML=`<div class="card"><b>データの書き出し</b><div class="sub">現場 ${sites.length}件・メモ ${memos.length}件。端末変更やSafariのデータ削除に備えて、定期的に保存してください。</div></div>
+  $('#ttl').textContent='設定';
+  $('#main').innerHTML=`<div class="card"><b>表示</b><div class="sub">文字の大きさ</div>${chipRow('cf','fz',[['小',.95],['ふつう',1],['大',1.15],['特大',1.3]])}<div class="sub">行の間隔</div>${chipRow('cl','lh',[['せまい',1.3],['ふつう',1.5],['ひろい',1.8]])}</div>
+  <div class="card"><b>データの書き出し</b><div class="sub">現場 ${sites.length}件・メモ ${memos.length}件。端末変更やSafariのデータ削除に備えて、定期的に保存してください。</div></div>
   <button class="btn" id="ex">書き出す(JSON)</button>
   <textarea id="out" hidden readonly></textarea>
   <div class="card"><b>データの復元</b><div class="sub">復元すると、今のデータはすべて置き換わります。</div></div>
   <input type="file" id="fl" accept=".json,application/json">
   <textarea id="paste" placeholder="ファイルが選べない場合は、ここにバックアップの文字を貼り付け"></textarea>
-  <button class="btn g" id="rs">復元する</button>`;
+  <button class="btn g" id="rs">復元する</button>
+  <div class="sub" style="text-align:center;margin-top:24px">バージョン 6</div>`;
+  document.querySelectorAll('#cf button').forEach(b=>b.onclick=()=>{setPref('fz',+b.dataset.x);vBk()});
+  document.querySelectorAll('#cl button').forEach(b=>b.onclick=()=>{setPref('lh',+b.dataset.x);vBk()});
   $('#ex').onclick=async()=>{
     const txt=JSON.stringify({app:'genba-memo',v:1,at:new Date().toISOString(),sites,memos},null,1);
     const name=`現場メモ_${today()}.json`;
