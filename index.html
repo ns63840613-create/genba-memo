@@ -98,7 +98,7 @@ function vSite(){
 }
 function memoCard(m,showSite){
   const t=m.kind==='task',d=isDone(m);
-  const meta=[showSite?siteName(m.siteId):'',m.person,t?'':(m.created||'').slice(5,10)].filter(Boolean).map(esc).join('　');
+  const meta=[showSite?siteName(m.siteId):'',m.person,t?(m.due?m.due.slice(5).replace('-','/'):''):(m.created||'').slice(5,10)].filter(Boolean).map(esc).join('　');
   return `<div class="li mi ${d?'done':''}" data-e="${m.id}">${t?`<button class="ck ${d?'on':''}" data-c="${m.id}" aria-label="完了">${d?'✓':''}</button>`:''}<div class="bd"><div class="tl"><b>${esc(m.title||'(タイトル未入力)')}</b>${meta?`<span class="mt">${meta}</span>`:''}</div>${m.detail?`<div class="pv">${esc(m.detail)}</div>`:''}</div></div>`;
 }
 function bindMemo(){
@@ -136,6 +136,17 @@ function editSite(id){
     memos=memos.filter(m=>m.siteId!==id);sites=sites.filter(x=>x!==old);await del('s',id);
     $('#sheet').classList.remove('open');go('home')};
 }
+function icsEsc(t){return String(t||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+async function addCal(e){
+  const [y,mo,d]=e.due.split('-').map(Number),p=n=>String(n).padStart(2,'0'),ymd=`${y}${p(mo)}${p(d)}`;
+  const f8=t=>`${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}`;let st,en;
+  if(e.time){const [h,mi]=e.time.split(':').map(Number),t=new Date(y,mo-1,d,h+1,mi);st=`DTSTART:${ymd}T${p(h)}${p(mi)}00`;en=`DTEND:${f8(t)}T${p(t.getHours())}${p(t.getMinutes())}00`}
+  else{st=`DTSTART;VALUE=DATE:${ymd}`;en=`DTEND;VALUE=DATE:${f8(new Date(y,mo-1,d+1))}`}
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//genba-memo//JP','BEGIN:VEVENT',`UID:${e.id}@genba-memo`,`DTSTAMP:${stamp}`,st,en,`SUMMARY:${icsEsc(e.title+'('+siteName(e.siteId)+')')}`,`DESCRIPTION:${icsEsc(e.detail)}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  if(navigator.standalone){try{const f=new File([ics],'event.ics',{type:'text/calendar'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(x){if(x.name==='AbortError')return}}
+  location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+}
 function nameList(sid){const c={};memos.forEach(m=>{if(m.person&&(!sid||m.siteId===sid))c[m.person]=(c[m.person]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a])}
 function editMemo(id,sid){
   const old=id?memos.find(x=>x.id===id):null;
@@ -145,12 +156,14 @@ function editMemo(id,sid){
   <label>名前</label><select id="fP"><option value="">(なし)</option>${nameList(m.siteId).map(n=>`<option ${n===m.person?'selected':''}>${esc(n)}</option>`).join('')}<option value="__new">＋ 新しい名前を追加</option></select><input id="fPn" placeholder="新しい名前を入力" style="display:none">
   <label>メモ</label><textarea id="fD" style="min-height:170px">${esc(m.detail)}</textarea>
   <label>種類</label><div class="two"><button class="btn ${m.kind==='memo'?'':'g'}" id="kM">メモ<br><small>残すだけ</small></button><button class="btn ${m.kind==='task'?'':'g'}" id="kT">タスク<br><small>完了させる</small></button></div>
+  <div id="dtb" style="display:${m.kind==='task'?'block':'none'}"><div class="two"><div><label>予定日</label><input id="fDue" type="date" value="${esc(m.due)}"></div><div><label>時刻(なくてもOK)</label><input id="fTm" type="time" value="${esc(m.time)}"></div></div><button class="btn g" id="cal">カレンダーに追加</button></div>
   <div class="sub">登録日 ${esc((m.created||'').slice(0,10))}</div>
   <div class="two sm"><button class="btn" id="sv">${old?'更新':'登録'}</button>${old?'<button class="btn d" id="dl">削除</button>':''}</div>`);
-  const setK=v=>{m.kind=v;$('#kM').className='btn'+(v==='memo'?'':' g');$('#kT').className='btn'+(v==='task'?'':' g')};
+  const setK=v=>{m.kind=v;$('#dtb').style.display=v==='task'?'block':'none';$('#kM').className='btn'+(v==='memo'?'':' g');$('#kT').className='btn'+(v==='task'?'':' g')};
   $('#fP').onchange=e=>{const n=$('#fPn');n.style.display=e.target.value==='__new'?'block':'none';if(e.target.value==='__new')n.focus()};
+  $('#cal').onclick=()=>{const dd=$('#fDue').value;if(!dd){alert('予定日を入れてください');return}addCal({id:m.id,siteId:m.siteId,title:$('#fT').value.trim()||'(タイトルなし)',detail:$('#fD').value,due:dd,time:$('#fTm').value})};
   $('#kM').onclick=()=>setK('memo');$('#kT').onclick=()=>setK('task');
-  $('#sv').onclick=async()=>{m.title=$('#fT').value.trim();m.detail=$('#fD').value;const pv=$('#fP').value;m.person=pv==='__new'?$('#fPn').value.trim():pv;
+  $('#sv').onclick=async()=>{m.title=$('#fT').value.trim();m.detail=$('#fD').value;const pv=$('#fP').value;m.person=pv==='__new'?$('#fPn').value.trim():pv;m.due=$('#fDue').value;m.time=$('#fTm').value;
     if(!m.title&&!m.detail.trim()){alert('タイトルかメモを入力してください');return}
     if(old){m.updated=now();Object.assign(old,m)}else memos.push(m);
     await put('m',old||m);$('#sheet').classList.remove('open');render()};
@@ -166,7 +179,7 @@ function vBk(){
   <input type="file" id="fl" accept=".json,application/json">
   <textarea id="paste" placeholder="ファイルが選べない場合は、ここにバックアップの文字を貼り付け"></textarea>
   <button class="btn g" id="rs">復元する</button>
-  <div class="sub" style="text-align:center;margin-top:24px">バージョン 14</div>`;
+  <div class="sub" style="text-align:center;margin-top:24px">バージョン 15</div>`;
   document.querySelectorAll('#cf button').forEach(b=>b.onclick=()=>{setPref('fz',+b.dataset.x);vBk()});
   document.querySelectorAll('#cl button').forEach(b=>b.onclick=()=>{setPref('lh',+b.dataset.x);vBk()});
   [['cr','rp'],['cc','cs'],['cp','pv']].forEach(([i,k])=>document.querySelectorAll('#'+i+' button').forEach(b=>b.onclick=()=>{setPref(k,+b.dataset.x);vBk()}));
